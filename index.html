@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brearley Academic Calendar 2026–2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #9b1c2e;
+    --crimson-light: #c0334a;
+    --crimson-pale: #f9ecee;
+    --ink: #1a1215;
+    --ink-muted: #5a4a4e;
+    --cream: #faf7f4;
+    --warm-white: #fff9f6;
+    --border: #e8dcd9;
+    --ls-color: #2d6a4f;
+    --ls-bg: #eaf4ef;
+    --ms-color: #1d4e8f;
+    --ms-bg: #e8f0fb;
+    --us-color: #7c3d00;
+    --us-bg: #fef0e0;
+    --all-color: #9b1c2e;
+    --all-bg: #f9ecee;
+    --holiday-color: #5a6472;
+    --holiday-bg: #eef0f3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(155,28,46,0.04) 40px,
+      rgba(155,28,46,0.04) 41px
+    );
+  }
+  header .school-badge {
+    display: inline-block;
+    width: 52px;
+    height: 52px;
+    border: 2px solid var(--crimson);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--crimson);
+    margin: 0 auto 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 1;
+  }
+  header .subtitle {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* GRADE FILTER */
+  .filter-bar {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(26,18,21,0.06);
+  }
+
+  .filter-btn {
+    border: 1.5px solid var(--border);
+    background: transparent;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .filter-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+  .filter-btn.active[data-group="all"] { background: var(--all-bg); border-color: var(--all-color); color: var(--all-color); }
+  .filter-btn.active[data-group="ls"]  { background: var(--ls-bg); border-color: var(--ls-color); color: var(--ls-color); }
+  .filter-btn.active[data-group="ms"]  { background: var(--ms-bg); border-color: var(--ms-color); color: var(--ms-color); }
+  .filter-btn.active[data-group="us"]  { background: var(--us-bg); border-color: var(--us-color); color: var(--us-color); }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.8rem 2rem;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* MAIN */
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* MONTH SECTION */
+  .month-section {
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .month-section.hidden { display: none; }
+
+  .month-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .month-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .month-year {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  /* EVENT CARDS */
+  .events-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .event-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .event-card:hover { box-shadow: 0 4px 16px rgba(26,18,21,0.08); transform: translateX(2px); }
+  .event-card.hidden { display: none; }
+
+  .event-stripe {
+    width: 4px;
+    flex-shrink: 0;
+  }
+
+  .event-body {
+    padding: 0.75rem 1rem;
+    flex: 1;
+  }
+  .event-date {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+  }
+  .event-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .event-tags {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    align-items: center;
+  }
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+  .tag-ls  { background: var(--ls-bg);  color: var(--ls-color); }
+  .tag-ms  { background: var(--ms-bg);  color: var(--ms-color); }
+  .tag-us  { background: var(--us-bg);  color: var(--us-color); }
+  .tag-all { background: var(--all-bg); color: var(--all-color); }
+  .tag-faculty { background: #f3f0fa; color: #5b37a0; }
+  .tag-holiday { background: var(--holiday-bg); color: var(--holiday-color); }
+
+  .no-events-msg {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  /* STRIPE COLORS */
+  .stripe-ls     { background: var(--ls-color); }
+  .stripe-ms     { background: var(--ms-color); }
+  .stripe-us     { background: var(--us-color); }
+  .stripe-all    { background: var(--crimson); }
+  .stripe-faculty{ background: #5b37a0; }
+  .stripe-holiday{ background: var(--holiday-color); }
+
+  @media (max-width: 600px) {
+    .filter-bar { padding: 0.8rem 1rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .event-tags { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school-badge">B</div>
+  <h1>Academic Calendar 2026–2027</h1>
+  <p class="subtitle">The Brearley School</p>
+</header>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-group="all">All Grades</button>
+  <button class="filter-btn" data-group="ls">Lower School · K–IV</button>
+  <button class="filter-btn" data-group="ms">Middle School · V–VIII</button>
+  <button class="filter-btn" data-group="us">Upper School · IX–XII</button>
+</div>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:var(--ls-color)"></span>Lower School</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--ms-color)"></span>Middle School</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--us-color)"></span>Upper School</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--crimson)"></span>All Students</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--holiday-color)"></span>Holiday/Closed</span>
+</div>
+
+<main id="calendar"></main>
+
+<script>
+const events = [
+  // AUGUST
+  { date: "Thu–Fri, Aug 20 – Sep 4",  month: "August 2026",   title: "Mandatory Team Practices & Tryouts for Upper School Sports", groups: ["us"], type: "us" },
+
+  { date: "Mon–Thu, Aug 31 – Sep 3",   month: "August 2026",   title: "Overnight Trip Week (Classes VII, IX & XII)", groups: ["ms","us"], type: "ms" },
+
+  // SEPTEMBER
+  { date: "Mon, Sep 7",   month: "September 2026", title: "Labor Day: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Wed, Sep 9",   month: "September 2026", title: "Opening Day for K–XII", groups: ["all","ls","ms","us"], type: "all" },
+  { date: "Thu, Sep 17",  month: "September 2026", title: "Lower School Curriculum Night", groups: ["ls"], type: "ls" },
+  { date: "Mon, Sep 21",  month: "September 2026", title: "Yom Kippur: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Thu, Sep 24",  month: "September 2026", title: "Middle School Curriculum Night", groups: ["ms"], type: "ms" },
+  { date: "Tue, Sep 29",  month: "September 2026", title: "Upper School Curriculum Night", groups: ["us"], type: "us" },
+
+  // OCTOBER
+  { date: "Mon, Oct 12",  month: "October 2026",   title: "Fall Weekend / Indigenous Peoples' Day: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+
+  // NOVEMBER
+  { date: "Fri, Nov 6",    month: "November 2026",  title: "Diwali: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Fri, Nov 13",   month: "November 2026",  title: "Lower School, VI–VII & IX Parent Conferences", groups: ["ls","ms","us"], type: "ls" },
+  { date: "Wed–Fri, Nov 25–27", month: "November 2026", title: "Thanksgiving Recess: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+
+  // DECEMBER
+  { date: "Thu, Dec 17",   month: "December 2026",  title: "Last Day Before Winter Break for K–IV (Early Dismissal)", groups: ["ls"], type: "ls" },
+  { date: "Fri, Dec 18",   month: "December 2026",  title: "Last Day Before Winter Break for V–XII", groups: ["ms","us"], type: "ms" },
+
+  // JANUARY
+  { date: "Mon, Jan 4",    month: "January 2027",   title: "School Reopens", groups: ["all","ls","ms","us"], type: "all" },
+  { date: "Mon, Jan 18",   month: "January 2027",   title: "Martin Luther King Jr. Day: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Tue, Jan 19",   month: "January 2027",   title: "Professional Development Day: No Classes", groups: ["all","ls","ms","us"], type: "all" },
+
+  // FEBRUARY
+  { date: "Fri, Feb 5",    month: "February 2027",  title: "Lunar New Year: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Fri, Feb 12",   month: "February 2027",  title: "VI & IX–XII Conferences: No Classes V–XII", groups: ["ms","us"], type: "ms" },
+  { date: "Mon, Feb 15",   month: "February 2027",  title: "Presidents' Day: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+
+  // MARCH
+  { date: "Wed, Mar 10",   month: "March 2027",     title: "Eid al-Fitr: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Fri, Mar 12",   month: "March 2027",     title: "Last Day Before Spring Break K–XII", groups: ["all","ls","ms","us"], type: "all" },
+
+  // APRIL (spring reopen)
+  { date: "Mon, Mar 29",   month: "March 2027",     title: "School Reopens After Spring Break", groups: ["all","ls","ms","us"], type: "all" },
+  { date: "Thu, Apr 15",   month: "April 2027",     title: "LS Parent-Teacher Conferences / MS Special Day / US Trips: No Classes", groups: ["ls","ms","us"], type: "ls" },
+  { date: "Thu, Apr 22",   month: "April 2027",     title: "Passover: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+
+  // MAY
+  { date: "Tue, May 18",   month: "May 2027",       title: "Eid al-Adha: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+  { date: "Mon, May 31",   month: "May 2027",       title: "Memorial Day: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+
+  // JUNE
+  { date: "Wed, Jun 9",    month: "June 2027",      title: "Lower School Last Day", groups: ["ls"], type: "ls" },
+  { date: "Thu, Jun 10",   month: "June 2027",      title: "Middle School Last Day", groups: ["ms"], type: "ms" },
+  { date: "Fri, Jun 11",   month: "June 2027",      title: "Upper School Last Day", groups: ["us"], type: "us" },
+
+  { date: "Fri, Jun 18",   month: "June 2027",      title: "Juneteenth: School Closed", groups: ["all","ls","ms","us"], type: "holiday" },
+];
+
+const monthOrder = [
+  "August 2026","September 2026","October 2026","November 2026","December 2026",
+  "January 2027","February 2027","March 2027","April 2027","May 2027","June 2027"
+];
+
+const typeConfig = {
+  ls:      { stripe: "stripe-ls",     tags: [{cls:"tag-ls",  label:"Lower School"}] },
+  ms:      { stripe: "stripe-ms",     tags: [{cls:"tag-ms",  label:"Middle School"}] },
+  us:      { stripe: "stripe-us",     tags: [{cls:"tag-us",  label:"Upper School"}] },
+  all:     { stripe: "stripe-all",    tags: [{cls:"tag-all", label:"All Students"}] },
+  faculty: { stripe: "stripe-faculty",tags: [{cls:"tag-faculty",label:"Faculty/Staff"}] },
+  holiday: { stripe: "stripe-holiday",tags: [{cls:"tag-holiday",label:"School Closed"}] },
+};
+
+// Multi-group overrides
+const groupTags = {
+  ls: {cls:"tag-ls", label:"LS"},
+  ms: {cls:"tag-ms", label:"MS"},
+  us: {cls:"tag-us", label:"US"},
+};
+
+function buildCalendar() {
+  const cal = document.getElementById('calendar');
+  const byMonth = {};
+  monthOrder.forEach(m => byMonth[m] = []);
+  events.forEach(e => { if (byMonth[e.month]) byMonth[e.month].push(e); });
+
+  monthOrder.forEach(month => {
+    const evts = byMonth[month];
+    if (!evts.length) return;
+
+    const section = document.createElement('section');
+    section.className = 'month-section';
+    section.dataset.month = month;
+
+    const hdr = document.createElement('div');
+    hdr.className = 'month-header';
+    const [mName, yr] = month.split(' ');
+    hdr.innerHTML = `<span class="month-name">${mName}</span><span class="month-year">${yr}</span>`;
+    section.appendChild(hdr);
+
+    const list = document.createElement('div');
+    list.className = 'events-list';
+
+    evts.forEach(ev => {
+      const card = document.createElement('div');
+      card.className = 'event-card';
+      card.dataset.groups = ev.groups.join(',');
+
+      const cfg = typeConfig[ev.type];
+
+      // Tags — show individual grade tags for multi-group events
+      const relevantGroups = ev.groups.filter(g => ['ls','ms','us'].includes(g));
+      let tagHTML = '';
+      if (ev.type === 'holiday' || ev.type === 'faculty') {
+        cfg.tags.forEach(t => { tagHTML += `<span class="tag ${t.cls}">${t.label}</span>`; });
+      } else if (ev.groups.includes('all') || relevantGroups.length >= 3) {
+        tagHTML = `<span class="tag tag-all">All Students</span>`;
+      } else {
+        relevantGroups.forEach(g => {
+          const t = groupTags[g];
+          tagHTML += `<span class="tag ${t.cls}">${t.label}</span>`;
+        });
+      }
+
+      card.innerHTML = `
+        <div class="event-stripe ${cfg.stripe}"></div>
+        <div class="event-body">
+          <div class="event-date">${ev.date}</div>
+          <div class="event-title">${ev.title}</div>
+        </div>
+        <div class="event-tags">${tagHTML}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    section.appendChild(list);
+    cal.appendChild(section);
+  });
+}
+
+function filterCalendar(group) {
+  document.querySelectorAll('.event-card').forEach(card => {
+    const groups = card.dataset.groups.split(',');
+    const show = group === 'all' || groups.includes(group) || groups.includes('all');
+    card.classList.toggle('hidden', !show);
+  });
+
+  // Hide months where all cards are hidden
+  document.querySelectorAll('.month-section').forEach(section => {
+    const cards = section.querySelectorAll('.event-card');
+    const allHidden = [...cards].every(c => c.classList.contains('hidden'));
+    section.classList.toggle('hidden', allHidden);
+  });
+}
+
+buildCalendar();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCalendar(btn.dataset.group);
+  });
+});
+</script>
+</body>
+</html>
